@@ -1,0 +1,20 @@
+# One-click deploy on Render (free plan): New → Blueprint → pick this repo.
+services:
+  - type: web
+    name: soilsync
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      # Optional: add these later to let an LLM rephrase grounded answers.
+      - key: LLM_BASE_URL
+        sync: false
+      - key: LLM_MODEL
+        sync: false
+      - key: LLM_API_KEY
+        sync: false

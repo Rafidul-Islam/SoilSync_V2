@@ -1,0 +1,386 @@
+@import "tailwindcss";
+
+@theme {
+  --color-hud-void: #030712;
+  --color-hud-obsidian: #060b19;
+  --color-hud-panel: #07101f;
+  --color-arc: #00f0ff;
+  --color-arc-dim: #0e7490;
+  --color-bio: #10b981;
+  --color-flare: #f59e0b;
+  --color-alert: #ef4444;
+  --color-hud-ink: #e2e8f0;
+  --color-hud-mute: #94a3b8;
+
+  --font-hud: "Orbitron", "Share Tech Mono", sans-serif;
+  --font-mono-hud: "Share Tech Mono", "JetBrains Mono", ui-monospace, monospace;
+  --font-plain: "Inter", "Hind Siliguri", "Noto Sans Bengali", sans-serif;
+  --font-code: "JetBrains Mono", "Share Tech Mono", ui-monospace, monospace;
+
+  --font-body-md: "Inter", "Hind Siliguri", "Noto Sans Bengali", sans-serif;
+  --font-headline-md: "Orbitron", "Inter", sans-serif;
+}
+
+@layer base {
+  html,
+  body {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    background-color: #030712;
+    color: #e2e8f0;
+    font-family: "Inter", "Hind Siliguri", "Noto Sans Bengali", sans-serif;
+  }
+  body {
+    overscroll-behavior-y: none;
+    -webkit-tap-highlight-color: transparent;
+    min-height: 100dvh;
+  }
+  ::selection {
+    background: rgba(0, 240, 255, 0.28);
+    color: #f8fafc;
+  }
+  .pb-safe {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  .pt-safe {
+    padding-top: env(safe-area-inset-top, 0px);
+  }
+}
+
+.font-hud {
+  font-family: "Orbitron", "Share Tech Mono", sans-serif;
+}
+.font-mono-hud {
+  font-family: "Share Tech Mono", "JetBrains Mono", ui-monospace, monospace;
+}
+.font-plain {
+  font-family: "Inter", "Hind Siliguri", "Noto Sans Bengali", sans-serif;
+}
+
+.hud-glass {
+  background: rgba(10, 20, 40, 0.92);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(0, 240, 255, 0.65);
+}
+
+.hud-grid {
+  background-image:
+    linear-gradient(rgba(0, 240, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 240, 255, 0.035) 1px, transparent 1px),
+    radial-gradient(ellipse at 50% 0%, rgba(0, 240, 255, 0.08), transparent 55%);
+  background-size: 42px 42px, 42px 42px, 100% 80%;
+}
+
+.scanlines {
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(0, 240, 255, 0.035) 0px,
+    rgba(0, 240, 255, 0.035) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+  mix-blend-mode: screen;
+  animation: scan-drift 9s linear infinite;
+}
+
+@keyframes scan-drift {
+  from { background-position: 0 0; }
+  to { background-position: 0 120px; }
+}
+
+@keyframes location-pulse {
+  0%   { r: 2.4; opacity: 0.7; }
+  100% { r: 9;   opacity: 0; }
+}
+
+@keyframes radar-sweep {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes hex-rise {
+  0%   { opacity: 0; transform: scaleY(0.1); }
+  100% { opacity: 1; transform: scaleY(1); }
+}
+
+@keyframes callout-in {
+  0%   { opacity: 0; transform: translateY(4px) scale(0.96); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes timeline-pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.55; }
+}
+
+@keyframes standby-breathe {
+  from { opacity: 0.1; transform: scale(0.97); }
+  to   { opacity: 0.4; transform: scale(1.03); }
+}
+
+.hex-enter {
+  animation: hex-rise 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.callout-enter {
+  animation: callout-in 0.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.radar-arm {
+  transform-origin: 50% 50%;
+  animation: radar-sweep 8s linear infinite;
+}
+
+@keyframes pulse-ring {
+  0% { transform: scale(0.72); opacity: 0.7; }
+  70% { transform: scale(1.35); opacity: 0; }
+  100% { transform: scale(1.35); opacity: 0; }
+}
+
+@keyframes arc-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(0, 240, 255, 0.45); }
+  50% { box-shadow: 0 0 18px 2px rgba(0, 240, 255, 0.22); }
+}
+
+@keyframes boot-line {
+  from { width: 0; opacity: 0.2; }
+  to { width: 100%; opacity: 1; }
+}
+
+@keyframes flicker {
+  0%, 100% { opacity: 1; }
+  46% { opacity: 0.85; }
+  48% { opacity: 0.4; }
+  50% { opacity: 1; }
+}
+
+@keyframes type-caret {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+/* radar-arm is now defined above with the other keyframe-linked classes */
+
+.pulse-ring {
+  animation: pulse-ring 2.4s ease-out infinite;
+}
+
+.arc-live {
+  animation: arc-pulse 2.6s ease-in-out infinite;
+}
+
+.hud-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0, 240, 255, 0.35) transparent;
+}
+.hud-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.hud-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(0, 240, 255, 0.35);
+  border-radius: 999px;
+}
+
+input[type="range"].reactor-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #00f0ff, #10b981);
+  outline: none;
+}
+input[type="range"].reactor-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  background: #030712;
+  border: 2px solid #00f0ff;
+  box-shadow: 0 0 12px rgba(0, 240, 255, 0.8);
+  cursor: pointer;
+}
+input[type="range"].reactor-slider::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  background: #030712;
+  border: 2px solid #00f0ff;
+  box-shadow: 0 0 12px rgba(0, 240, 255, 0.8);
+  cursor: pointer;
+}
+
+.focus-hud:focus-visible {
+  outline: 2px solid #00f0ff;
+  outline-offset: 3px;
+}
+
+/* -------------------------------------------------------------------------
+   Farmer-first workspace (default light theme)
+   The HUD palette above remains available for the optional expert view.
+   ------------------------------------------------------------------------- */
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #f6faff;
+  color: #00172d;
+  font-family: "Inter", "Hind Siliguri", "Noto Sans Bengali", sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+
+::selection {
+  background: #98f2f0;
+  color: #00172d;
+}
+
+.farmer-app {
+  color-scheme: light;
+  font-family: "Inter", "Hind Siliguri", "Noto Sans Bengali", sans-serif;
+}
+
+.farmer-app .material-symbols-outlined {
+  font-variation-settings: "FILL" 0, "wght" 450, "GRAD" 0, "opsz" 24;
+}
+
+.farmer-app input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 999px;
+  background: #d8ebfa;
+  outline: none;
+  cursor: pointer;
+}
+
+.farmer-app input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 19px;
+  height: 19px;
+  border-radius: 999px;
+  background: #006a69;
+  border: 2.5px solid #ffffff;
+  box-shadow: 0 1px 5px rgba(0, 23, 45, 0.28);
+  cursor: pointer;
+}
+
+.farmer-app input[type="range"]::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  background: #006a69;
+  border: 2.5px solid #ffffff;
+  box-shadow: 0 1px 5px rgba(0, 23, 45, 0.28);
+  cursor: pointer;
+}
+
+.farmer-app input[type="range"]:focus-visible {
+  outline: 2px solid #006a69;
+  outline-offset: 4px;
+}
+
+.farmer-app details > summary::-webkit-details-marker {
+  display: none;
+}
+
+.farmer-app [class*="line-clamp-2"] {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .farmer-app *,
+  .farmer-app *::before,
+  .farmer-app *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* -------------------------------------------------------------------------
+   Printable Extension Agent Review Brief
+   ------------------------------------------------------------------------- */
+
+@media print {
+  @page {
+    margin: 12mm;
+  }
+
+  html,
+  body,
+  .farmer-app {
+    background: #ffffff !important;
+    color: #00172d !important;
+  }
+
+  .no-print,
+  .farmer-app header,
+  .farmer-app nav,
+  .farmer-app footer {
+    display: none !important;
+  }
+
+  .farmer-app main {
+    max-width: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .print-brief {
+    display: block !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    max-height: none !important;
+    overflow: visible !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .print-brief section,
+  .print-brief header,
+  .print-brief .rounded-xl,
+  .print-brief .rounded-2xl {
+    break-inside: avoid;
+  }
+
+  .print-brief h2,
+  .print-brief h3,
+  .print-brief h4 {
+    break-after: avoid;
+  }
+
+  a[href]::after {
+    content: "";
+  }
+}
+
+/* Icon-font guard: Material Symbols are ligatures, so if the font is slow or
+   blocked the icon *name* would render as text and break layouts. Each icon is
+   exactly 1em wide when the font is present; clip to that box, and hide the
+   glyph until the font has loaded (main.tsx adds .icons-ready). */
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  min-width: 1em;
+  max-width: 1em;
+  overflow: hidden;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+html:not(.icons-ready) .material-symbols-outlined {
+  visibility: hidden;
+}

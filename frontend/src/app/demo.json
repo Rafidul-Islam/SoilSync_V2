@@ -1,0 +1,932 @@
+{
+ "start": "2026-12-26",
+ "results": {
+  "urea-topdress": {
+   "actionId": "urea-topdress",
+   "action": {
+    "en": "Top-dress urea now",
+    "bn": "এখন ইউরিয়া উপরি প্রয়োগ"
+   },
+   "verdict": "warning",
+   "severity": "high",
+   "headline": {
+    "en": "Maladaptation warning: rain is likely to wash this urea away",
+    "bn": "ভুল সময়ের সতর্কতা: বৃষ্টিতে এই ইউরিয়া ধুয়ে যাওয়ার সম্ভাবনা বেশি"
+   },
+   "reasons": [
+    {
+     "en": "Forecast: 57 mm of rain in the next 3 days (max 42 mm in one day).",
+     "bn": "পূর্বাভাস: সামনের ৩ দিনে ৫৭ মিমি বৃষ্টি (এক দিনে সর্বোচ্চ ৪২ মিমি)।"
+    },
+    {
+     "en": "Surface urea is lost through runoff, leaching and volatilisation, and wasted urea also releases nitrous oxide.",
+     "bn": "ছিটানো ইউরিয়া ধুয়ে, চুইয়ে ও বাতাসে উড়ে নষ্ট হয়, আর নষ্ট ইউরিয়া থেকে নাইট্রাস অক্সাইডও বের হয়।"
+    }
+   ],
+   "pivot": {
+    "en": "Wait until the rain passes, then apply in a split dose — ideally by deep placement (USG or the BRRI urea applicator).",
+    "bn": "বৃষ্টি থামা পর্যন্ত অপেক্ষা করুন, তারপর কিস্তিতে দিন — সম্ভব হলে মাটির গভীরে (গুটি ইউরিয়া বা BRRI অ্যাপ্লিকেটর দিয়ে)।"
+   },
+   "pivotSteps": [
+    {
+     "en": "Check the forecast again the day before applying.",
+     "bn": "দেওয়ার আগের দিন আবার পূর্বাভাস দেখুন।"
+    },
+    {
+     "en": "Split the dose instead of applying it all at once.",
+     "bn": "পুরো মাত্রা একবারে না দিয়ে কিস্তিতে দিন।"
+    },
+    {
+     "en": "Use urea super granules or the BRRI prilled urea applicator for deep placement.",
+     "bn": "গভীরে দিতে গুটি ইউরিয়া বা BRRI প্রিলড ইউরিয়া অ্যাপ্লিকেটর ব্যবহার করুন।"
+    }
+   ],
+   "rules": [
+    {
+     "id": "urea-heavy-rain-3d",
+     "fired": true,
+     "label": {
+      "en": "Heavy rain within 3 days",
+      "bn": "৩ দিনের মধ্যে ভারী বৃষ্টি"
+     },
+     "observed": "max 42 mm/day, 57 mm total in 3 days",
+     "threshold": "≥ 30 mm in a day or ≥ 40 mm in 3 days (team cut-off, pending agronomist review)",
+     "evidenceIds": [
+      "urea-losses-timing",
+      "urea-climate-cost"
+     ]
+    },
+    {
+     "id": "urea-moderate-rain-2d",
+     "fired": false,
+     "label": {
+      "en": "Moderate rain within 2 days",
+      "bn": "২ দিনের মধ্যে মাঝারি বৃষ্টি"
+     },
+     "observed": "42 mm in 2 days",
+     "threshold": "≥ 15 mm in 2 days (team cut-off)",
+     "evidenceIds": [
+      "urea-losses-timing"
+     ]
+    },
+    {
+     "id": "urea-deep-placement",
+     "fired": true,
+     "label": {
+      "en": "Deep placement improves N efficiency",
+      "bn": "গভীরে দিলে নাইট্রোজেন বেশি কাজে লাগে"
+     },
+     "observed": "always applies",
+     "threshold": "source finding",
+     "evidenceIds": [
+      "urea-deep-placement-usg"
+     ]
+    }
+   ],
+   "citations": [
+    {
+     "id": "urea-losses-timing",
+     "title": {
+      "en": "Urea is lost to runoff, leaching and volatilisation",
+      "bn": "ইউরিয়া পানিতে ধুয়ে, চুইয়ে ও বাতাসে উড়ে নষ্ট হয়"
+     },
+     "text": {
+      "en": "Surface-applied urea in rice fields is lost through volatilisation, denitrification, leaching and surface run-off. Research from Bangladesh notes these losses can be reduced by correct timing and rate, modified forms of urea, and deep placement of nitrogen into the soil.",
+      "bn": "ধানক্ষেতে ছিটিয়ে দেওয়া ইউরিয়া বাতাসে উড়ে (ভোলাটিলাইজেশন), ডিনাইট্রিফিকেশন, চুইয়ে নিচে যাওয়া ও উপরিতলের পানির সাথে ধুয়ে নষ্ট হয়। বাংলাদেশের গবেষণা বলছে, সঠিক সময় ও মাত্রা, পরিবর্তিত ইউরিয়া এবং মাটির গভীরে সার পুঁতে দিলে এই অপচয় কমানো যায়।"
+     },
+     "keywords": [
+      "urea",
+      "ইউরিয়া",
+      "সার",
+      "fertiliser",
+      "fertilizer",
+      "nitrogen",
+      "নাইট্রোজেন",
+      "runoff",
+      "ধুয়ে",
+      "leaching",
+      "rain",
+      "বৃষ্টি",
+      "top dress",
+      "উপরি প্রয়োগ"
+     ],
+     "topics": [
+      "nitrogen",
+      "rice"
+     ],
+     "source": {
+      "org": "Bangladesh J. Agricultural Research",
+      "title": "Nitrogen loss from USG deep placement vs split prilled urea in Aman rice",
+      "url": "https://ageconsearch.umn.edu/record/209860/files/19897-71187-1-PB.pdf"
+     },
+     "review": "team"
+    },
+    {
+     "id": "urea-climate-cost",
+     "title": {
+      "en": "Wasted urea costs money and adds nitrous oxide",
+      "bn": "নষ্ট ইউরিয়া মানে টাকার অপচয় ও নাইট্রাস অক্সাইড"
+     },
+     "text": {
+      "en": "An analysis in The Daily Star estimates that 65–70% of applied nitrogen is lost in Bangladesh rice fields, which it values at roughly Tk 6,500–7,000 crore a year. Nitrogen runoff pollutes water, and urea use releases nitrous oxide, a greenhouse gas far more potent than carbon dioxide.",
+      "bn": "দ্য ডেইলি স্টারের এক বিশ্লেষণ অনুযায়ী বাংলাদেশের ধানক্ষেতে প্রয়োগ করা নাইট্রোজেনের ৬৫–৭০% নষ্ট হয়, যার দাম বছরে প্রায় ৬,৫০০–৭,০০০ কোটি টাকা। নাইট্রোজেন ধুয়ে পানি দূষিত হয়, আর ইউরিয়া থেকে নাইট্রাস অক্সাইড বের হয়, যা কার্বন ডাই-অক্সাইডের চেয়ে অনেক শক্তিশালী গ্রিনহাউস গ্যাস।"
+     },
+     "keywords": [
+      "urea",
+      "ইউরিয়া",
+      "cost",
+      "খরচ",
+      "টাকা",
+      "nitrous oxide",
+      "গ্রিনহাউস",
+      "emission",
+      "pollution",
+      "দূষণ"
+     ],
+     "topics": [
+      "nitrogen",
+      "mitigation"
+     ],
+     "source": {
+      "org": "The Daily Star",
+      "title": "We must adopt climate-smart urea management",
+      "url": "https://www.thedailystar.net/opinion/views/news/we-must-adopt-climate-smart-urea-management-3862441"
+     },
+     "review": "team"
+    },
+    {
+     "id": "urea-deep-placement-usg",
+     "title": {
+      "en": "Deep placement (USG / BRRI applicator) beats broadcasting",
+      "bn": "ছিটানোর চেয়ে গভীরে প্রয়োগ (গুটি ইউরিয়া / BRRI অ্যাপ্লিকেটর) ভালো"
+     },
+     "text": {
+      "en": "In Bangladesh trials, urea super granules (USG) placed deep by hand or machine gave the highest agronomic nitrogen efficiency and recovery, ahead of three split broadcasts of prilled urea. BRRI has also developed a Prilled Urea Applicator for deep placement of ordinary urea.",
+      "bn": "বাংলাদেশের পরীক্ষায় হাতে বা যন্ত্রে মাটির গভীরে দেওয়া গুটি ইউরিয়া (USG) সবচেয়ে বেশি নাইট্রোজেন কাজে লাগিয়েছে, তিন কিস্তিতে ছিটানো দানাদার ইউরিয়ার চেয়েও বেশি। সাধারণ দানাদার ইউরিয়া গভীরে দেওয়ার জন্য BRRI একটি প্রিলড ইউরিয়া অ্যাপ্লিকেটরও তৈরি করেছে।"
+     },
+     "keywords": [
+      "usg",
+      "গুটি ইউরিয়া",
+      "deep placement",
+      "গভীরে",
+      "applicator",
+      "অ্যাপ্লিকেটর",
+      "urea",
+      "ইউরিয়া",
+      "split",
+      "কিস্তি"
+     ],
+     "topics": [
+      "nitrogen",
+      "rice"
+     ],
+     "source": {
+      "org": "BARC / AGRIS (Roy, Mazid & Siddique)",
+      "title": "Efficiency of different forms and application methods of N fertilizer on rainfed lowland rice",
+      "url": "https://agris.fao.org/search/en/records/6471f3f577fd37171a71a254",
+      "year": 1991
+     },
+     "review": "team"
+    }
+   ],
+   "window": {
+    "start": "2026-12-26",
+    "end": "2027-01-08",
+    "days": [
+     {
+      "date": "2026-12-26",
+      "precipMm": 0,
+      "tmaxC": 24,
+      "tminC": 13,
+      "windKmh": 9,
+      "sunshineH": 7
+     },
+     {
+      "date": "2026-12-27",
+      "precipMm": 42,
+      "tmaxC": 21,
+      "tminC": 10,
+      "windKmh": 9,
+      "sunshineH": 1
+     },
+     {
+      "date": "2026-12-28",
+      "precipMm": 15,
+      "tmaxC": 20,
+      "tminC": 9,
+      "windKmh": 9,
+      "sunshineH": 1.5
+     },
+     {
+      "date": "2026-12-29",
+      "precipMm": 0,
+      "tmaxC": 22,
+      "tminC": 11,
+      "windKmh": 9,
+      "sunshineH": 4
+     },
+     {
+      "date": "2026-12-30",
+      "precipMm": 0,
+      "tmaxC": 24,
+      "tminC": 13,
+      "windKmh": 9,
+      "sunshineH": 8
+     },
+     {
+      "date": "2026-12-31",
+      "precipMm": 0,
+      "tmaxC": 24,
+      "tminC": 13,
+      "windKmh": 9,
+      "sunshineH": 8
+     },
+     {
+      "date": "2027-01-01",
+      "precipMm": 0,
+      "tmaxC": 25,
+      "tminC": 14,
+      "windKmh": 9,
+      "sunshineH": 8
+     },
+     {
+      "date": "2027-01-02",
+      "precipMm": 0,
+      "tmaxC": 25,
+      "tminC": 14,
+      "windKmh": 9,
+      "sunshineH": 8
+     },
+     {
+      "date": "2027-01-03",
+      "precipMm": 0,
+      "tmaxC": 24,
+      "tminC": 13,
+      "windKmh": 9,
+      "sunshineH": 8
+     },
+     {
+      "date": "2027-01-04",
+      "precipMm": 0,
+      "tmaxC": 24,
+      "tminC": 13,
+      "windKmh": 9,
+      "sunshineH": 8
+     },
+     {
+      "date": "2027-01-05",
+      "precipMm": 0,
+      "tmaxC": 25,
+      "tminC": 14,
+      "windKmh": 9,
+      "sunshineH": 8
+     },
+     {
+      "date": "2027-01-06",
+      "precipMm": 0,
+      "tmaxC": 25,
+      "tminC": 14,
+      "windKmh": 9,
+      "sunshineH": 8
+     },
+     {
+      "date": "2027-01-07",
+      "precipMm": 0,
+      "tmaxC": 24,
+      "tminC": 13,
+      "windKmh": 9,
+      "sunshineH": 8
+     },
+     {
+      "date": "2027-01-08",
+      "precipMm": 0,
+      "tmaxC": 24,
+      "tminC": 13,
+      "windKmh": 9,
+      "sunshineH": 8
+     }
+    ],
+    "source": "demo-scenario",
+    "dataStatus": "live",
+    "rain3dMm": 57,
+    "rain2dMm": 42,
+    "maxDailyRain3dMm": 42,
+    "heavyRainDays": 1,
+    "longestDrySpell": 11,
+    "hotDays": 0,
+    "maxTmaxC": 25,
+    "minTminC": 9,
+    "coldDays": 1,
+    "longestLowSunRun": 2,
+    "maxWind2dKmh": 9,
+    "totalRainMm": 57,
+    "baselineRainMm": 3.2,
+    "rainfallAnomalyPct": null,
+    "baselineSource": "NASA POWER 2001–2020 climatology (tanore)"
+   },
+   "outcomes": {
+    "resilience": {
+     "en": "Protects the input money from a rain shock.",
+     "bn": "বৃষ্টির ধাক্কা থেকে সারের টাকা বাঁচায়।"
+    },
+    "sustainability": {
+     "en": "Less nitrogen runoff into ponds and canals, less nitrous oxide.",
+     "bn": "পুকুর-খালে কম নাইট্রোজেন যায়, নাইট্রাস অক্সাইড কম হয়।"
+    }
+   },
+   "caveats": [
+    {
+     "en": "Assistive check, not a prescription. Confirm with your Upazila Agriculture Officer and the product label.",
+     "bn": "এটি সহায়ক যাচাই, প্রেসক্রিপশন নয়। উপজেলা কৃষি কর্মকর্তা ও পণ্যের লেবেলের সাথে মিলিয়ে নিন।"
+    }
+   ],
+   "engineVersion": "firewall-1.0.0",
+   "saferDay": {
+    "date": "2026-12-30",
+    "kind": "do"
+   }
+  },
+  "irrigate-rabi": {
+   "actionId": "irrigate-rabi",
+   "action": {
+    "en": "Irrigate my rabi crop now",
+    "bn": "এখন রবি ফসলে সেচ"
+   },
+   "verdict": "warning",
+   "severity": "medium",
+   "headline": {
+    "en": "Maladaptation warning: rain is coming — this irrigation would be wasted",
+    "bn": "ভুল সময়ের সতর্কতা: বৃষ্টি আসছে — এই সেচের পানি নষ্ট হবে"
+   },
+   "reasons": [
+    {
+     "en": "Forecast rain in the next 3 days: 57 mm.",
+     "bn": "সামনের ৩ দিনে বৃষ্টির পূর্বাভাস: ৫৭ মিমি।"
+    },
+    {
+     "en": "Your pump draws groundwater in an area where the water table keeps falling; every skipped irrigation helps.",
+     "bn": "আপনার পাম্প এমন এলাকায় ভূগর্ভস্থ পানি তোলে যেখানে পানির স্তর নামছে; প্রতিটি অপ্রয়োজনীয় সেচ বাদ দিলে উপকার হয়।"
+    }
+   ],
+   "pivot": {
+    "en": "Skip this irrigation and let the rain do it. Re-check soil moisture 2 days after the rain.",
+    "bn": "এই সেচ বাদ দিন, বৃষ্টিই কাজটা করবে। বৃষ্টির ২ দিন পর মাটির আর্দ্রতা আবার দেখুন।"
+   },
+   "pivotSteps": [
+    {
+     "en": "Squeeze a handful of soil from 10 cm depth: if it holds together, wait.",
+     "bn": "১০ সেমি গভীরের এক মুঠো মাটি চাপ দিন: দলা বাঁধলে অপেক্ষা করুন।"
+    }
+   ],
+   "rules": [
+    {
+     "id": "irrigate-rain-3d",
+     "fired": true,
+     "label": {
+      "en": "Rain within 3 days",
+      "bn": "৩ দিনের মধ্যে বৃষ্টি"
+     },
+     "observed": "57 mm",
+     "threshold": "≥ 20 mm in 3 days (team cut-off)",
+     "evidenceIds": [
+      "barind-groundwater-tanore-rate"
+     ]
+    },
+    {
+     "id": "irrigate-groundwater",
+     "fired": true,
+     "label": {
+      "en": "Groundwater under stress",
+      "bn": "ভূগর্ভস্থ পানি চাপে"
+     },
+     "observed": "deep-tube",
+     "threshold": "tube well in Barind or falling water table",
+     "evidenceIds": [
+      "barind-groundwater-crisis-2025",
+      "barind-groundwater-tanore-rate"
+     ]
+    }
+   ],
+   "citations": [
+    {
+     "id": "barind-groundwater-tanore-rate",
+     "title": {
+      "en": "Tanore: water table falling every year",
+      "bn": "তানোর: প্রতি বছর পানির স্তর নামছে"
+     },
+     "text": {
+      "en": "A study of Tanore upazila using BWDB and BMDA observation wells found that groundwater irrigation since the mid-1980s raised cropping intensity, but the water level kept falling, at about 1.37 ft per year in the wet season and 0.72 ft per year in the dry season. The authors list crop diversification and artificial recharge among the responses.",
+      "bn": "BWDB ও BMDA-র পর্যবেক্ষণ কূপের তথ্য দিয়ে তানোর উপজেলার এক গবেষণায় দেখা গেছে, ১৯৮০-র দশকের মাঝামাঝি থেকে ভূগর্ভস্থ পানির সেচে ফসলের নিবিড়তা বেড়েছে, কিন্তু পানির স্তর নামতেই থেকেছে: বর্ষায় বছরে প্রায় ১.৩৭ ফুট আর শুকনো মৌসুমে প্রায় ০.৭২ ফুট। সমাধান হিসেবে ফসল বহুমুখীকরণ ও কৃত্রিম রিচার্জের কথা বলা হয়েছে।"
+     },
+     "keywords": [
+      "tanore",
+      "তানোর",
+      "groundwater",
+      "ভূগর্ভস্থ",
+      "water level",
+      "পানির স্তর",
+      "diversification",
+      "বহুমুখীকরণ",
+      "recharge"
+     ],
+     "topics": [
+      "groundwater",
+      "barind",
+      "rotation"
+     ],
+     "source": {
+      "org": "J. Water Resource and Protection",
+      "title": "Groundwater depletion with expansion of irrigation in Barind Tract: a case study of Tanore",
+      "url": "https://www.scirp.org/html/22010.html",
+      "year": 2012
+     },
+     "review": "team"
+    },
+    {
+     "id": "barind-groundwater-crisis-2025",
+     "title": {
+      "en": "25 Barind upazilas declared water-crisis prone (Dec 2025)",
+      "bn": "বরেন্দ্রের ২৫টি উপজেলা পানি-সংকটপ্রবণ ঘোষণা (ডিসেম্বর ২০২৫)"
+     },
+     "text": {
+      "en": "Because the groundwater table in the Barind Tract is falling fast, the government declared 25 upazilas of the region water-crisis prone in December 2025. A circular asked farmers to cut back irrigation-heavy Boro rice and told BMDA to stop supplying irrigation, which led to friction between BMDA and farmers.",
+      "bn": "বরেন্দ্র অঞ্চলে ভূগর্ভস্থ পানির স্তর দ্রুত নামায় সরকার ডিসেম্বর ২০২৫-এ এ অঞ্চলের ২৫টি উপজেলাকে পানি-সংকটপ্রবণ ঘোষণা করে। এক পরিপত্রে কৃষকদের বেশি সেচনির্ভর বোরো ধানের চাষ কমাতে বলা হয় এবং BMDA-কে সেচ বন্ধ রাখতে বলা হয়; এতে BMDA ও কৃষকের মধ্যে টানাপোড়েন তৈরি হয়।"
+     },
+     "keywords": [
+      "groundwater",
+      "ভূগর্ভস্থ পানি",
+      "পানির স্তর",
+      "water table",
+      "barind",
+      "বরেন্দ্র",
+      "bmda",
+      "বোরো",
+      "boro",
+      "deep tube",
+      "গভীর নলকূপ",
+      "সংকট"
+     ],
+     "topics": [
+      "groundwater",
+      "boro",
+      "policy",
+      "barind"
+     ],
+     "source": {
+      "org": "Mongabay",
+      "title": "Bangladesh struggles to choose between food security and a stable groundwater table",
+      "url": "https://news.mongabay.com/2026/04/bangladesh-struggles-to-choose-between-food-security-stable-groundwater-table/",
+      "year": 2026
+     },
+     "review": "team"
+    }
+   ],
+   "window": {
+    "start": "2026-12-26",
+    "end": "2027-01-08",
+    "days": [
+     {
+      "date": "2026-12-26",
+      "precipMm": 0,
+      "tmaxC": 24,
+      "tminC": 13,
+      "windKmh": 9,
+      "sunshineH": 7
+     },
+     {
+      "date": "2026-12-27",
+      "precipMm": 42,
+      "tmaxC": 21,
+      "tminC": 10,
+      "windKmh": 9,
+      "sunshineH": 1
+     },
+     {
+      "date": "2026-12-28",
+      "precipMm": 15,
+      "tmaxC": 20,
+      "tminC": 9,
+      "windKmh": 9,
+      "sunshineH": 1.5
+     },
+     {
+      "date": "2026-12-29",
+      "precipMm": 0,
+      "tmaxC": 22,
+      "tminC": 11,
+      "windKmh": 9,
+      "sunshineH": 4
+     },
+     {
+      "date": "2026-12-30",
+      "precipMm": 0,
+      "tmaxC": 24,
+      "tminC": 13,
+      "windKmh": 9,
+      "sunshineH": 8
+     },
+     {
+      "date": "2026-12-31",
+      "precipMm": 0,
+      "tmaxC": 24,
+      "tminC": 13,
+      "windKmh": 9,
+      "sunshineH": 8
+     },
+     {
+      "date": "2027-01-01",
+      "precipMm": 0,
+      "tmaxC": 25,
+      "tminC": 14,
+      "windKmh": 9,
+      "sunshineH": 8
+     },
+     {
+      "date": "2027-01-02",
+      "precipMm": 0,
+      "tmaxC": 25,
+      "tminC": 14,
+      "windKmh": 9,
+      "sunshineH": 8
+     },
+     {
+      "date": "2027-01-03",
+      "precipMm": 0,
+      "tmaxC": 24,
+      "tminC": 13,
+      "windKmh": 9,
+      "sunshineH": 8
+     },
+     {
+      "date": "2027-01-04",
+      "precipMm": 0,
+      "tmaxC": 24,
+      "tminC": 13,
+      "windKmh": 9,
+      "sunshineH": 8
+     },
+     {
+      "date": "2027-01-05",
+      "precipMm": 0,
+      "tmaxC": 25,
+      "tminC": 14,
+      "windKmh": 9,
+      "sunshineH": 8
+     },
+     {
+      "date": "2027-01-06",
+      "precipMm": 0,
+      "tmaxC": 25,
+      "tminC": 14,
+      "windKmh": 9,
+      "sunshineH": 8
+     },
+     {
+      "date": "2027-01-07",
+      "precipMm": 0,
+      "tmaxC": 24,
+      "tminC": 13,
+      "windKmh": 9,
+      "sunshineH": 8
+     },
+     {
+      "date": "2027-01-08",
+      "precipMm": 0,
+      "tmaxC": 24,
+      "tminC": 13,
+      "windKmh": 9,
+      "sunshineH": 8
+     }
+    ],
+    "source": "demo-scenario",
+    "dataStatus": "live",
+    "rain3dMm": 57,
+    "rain2dMm": 42,
+    "maxDailyRain3dMm": 42,
+    "heavyRainDays": 1,
+    "longestDrySpell": 11,
+    "hotDays": 0,
+    "maxTmaxC": 25,
+    "minTminC": 9,
+    "coldDays": 1,
+    "longestLowSunRun": 2,
+    "maxWind2dKmh": 9,
+    "totalRainMm": 57,
+    "baselineRainMm": 3.2,
+    "rainfallAnomalyPct": null,
+    "baselineSource": "NASA POWER 2001–2020 climatology (tanore)"
+   },
+   "outcomes": {
+    "resilience": {
+     "en": "Saves pump hours and diesel/electricity money.",
+     "bn": "পাম্পের সময় ও ডিজেল/বিদ্যুতের টাকা বাঁচে।"
+    },
+    "sustainability": {
+     "en": "Less groundwater pumped from a falling aquifer.",
+     "bn": "নামতে থাকা পানির স্তর থেকে কম পানি তোলা হয়।"
+    }
+   },
+   "caveats": [
+    {
+     "en": "Assistive check, not a prescription. Confirm with your Upazila Agriculture Officer and the product label.",
+     "bn": "এটি সহায়ক যাচাই, প্রেসক্রিপশন নয়। উপজেলা কৃষি কর্মকর্তা ও পণ্যের লেবেলের সাথে মিলিয়ে নিন।"
+    }
+   ],
+   "engineVersion": "firewall-1.0.0",
+   "saferDay": {
+    "date": "2026-12-30",
+    "kind": "check"
+   }
+  },
+  "spray-pesticide": {
+   "actionId": "spray-pesticide",
+   "action": {
+    "en": "Spray pesticide now",
+    "bn": "এখন কীটনাশক স্প্রে"
+   },
+   "verdict": "warning",
+   "severity": "high",
+   "headline": {
+    "en": "Maladaptation warning: spray likely to wash off or drift",
+    "bn": "ভুল সময়ের সতর্কতা: স্প্রে ধুয়ে বা উড়ে যাওয়ার সম্ভাবনা"
+   },
+   "reasons": [
+    {
+     "en": "Rain in the next 48 hours: 42 mm.",
+     "bn": "সামনের ৪৮ ঘণ্টায় বৃষ্টি: ৪২ মিমি।"
+    },
+    {
+     "en": "Highest forecast wind (10 m height): 9 km/h — roughly half of that at nozzle height.",
+     "bn": "পূর্বাভাসের সর্বোচ্চ বাতাস (১০ মিটার উচ্চতায়): ঘণ্টায় ৯ কিমি — নজলের উচ্চতায় মোটামুটি তার অর্ধেক।"
+    }
+   ],
+   "pivot": {
+    "en": "Hold the spray. Use the first dry, calm morning or evening after the rain, and follow the label dose.",
+    "bn": "স্প্রে আপাতত বন্ধ রাখুন। বৃষ্টির পর প্রথম শুকনো, শান্ত সকাল বা বিকেলে লেবেলের মাত্রায় দিন।"
+   },
+   "pivotSteps": [
+    {
+     "en": "Spray only when it is calm but not completely still.",
+     "bn": "বাতাস শান্ত কিন্তু একদম স্থির নয়, এমন সময়ে স্প্রে করুন।"
+    },
+    {
+     "en": "Keep away from ponds, homes and beehives.",
+     "bn": "পুকুর, বাড়ি ও মৌচাক থেকে দূরে রাখুন।"
+    }
+   ],
+   "rules": [
+    {
+     "id": "spray-rain-48h",
+     "fired": true,
+     "label": {
+      "en": "Rain within 48 hours",
+      "bn": "৪৮ ঘণ্টার মধ্যে বৃষ্টি"
+     },
+     "observed": "42 mm",
+     "threshold": "≥ 2 mm in 48 h (source: no spraying if rain forecast within 48 h)",
+     "evidenceIds": [
+      "spray-rain-48h"
+     ]
+    },
+    {
+     "id": "spray-wind",
+     "fired": false,
+     "label": {
+      "en": "Wind too strong for spraying",
+      "bn": "স্প্রের জন্য বাতাস বেশি"
+     },
+     "observed": "9 km/h at 10 m",
+     "threshold": "≥ 25 km/h at 10 m ≈ 12+ km/h at boom height, inside the 9.6–16 km/h high-wind band (source)",
+     "evidenceIds": [
+      "spray-wind-drift"
+     ]
+    }
+   ],
+   "citations": [
+    {
+     "id": "spray-rain-48h",
+     "title": {
+      "en": "Do not spray if rain is forecast within 48 hours",
+      "bn": "৪৮ ঘণ্টার মধ্যে বৃষ্টির পূর্বাভাস থাকলে স্প্রে করবেন না"
+     },
+     "text": {
+      "en": "Pesticide applicator guidance advises against spraying when it is raining or rain is forecast within 48 hours, because rain washes the product off the crop into water, and against spraying when sustained wind is high or gusty and changing direction. Always follow the product label.",
+      "bn": "কীটনাশক প্রয়োগের নির্দেশনায় বলা হয়, বৃষ্টি হলে বা ৪৮ ঘণ্টার মধ্যে বৃষ্টির পূর্বাভাস থাকলে স্প্রে করা উচিত নয়, কারণ বৃষ্টি ওষুধ ধুয়ে পানিতে নিয়ে যায়। জোরালো বা দমকা, দিক বদলানো বাতাসেও স্প্রে করা উচিত নয়। সবসময় বোতলের লেবেল মেনে চলুন।"
+     },
+     "keywords": [
+      "spray",
+      "স্প্রে",
+      "pesticide",
+      "কীটনাশক",
+      "বালাইনাশক",
+      "rain",
+      "বৃষ্টি",
+      "wind",
+      "বাতাস",
+      "label",
+      "লেবেল"
+     ],
+     "topics": [
+      "spray",
+      "pest"
+     ],
+     "source": {
+      "org": "NCAT / ATTRA (California DPR grant)",
+      "title": "When applying a pesticide — applicator poster",
+      "url": "https://attra.ncat.org/wp-content/uploads/2023/12/Applying-Poster-English-color-v3-logosreduced.pdf",
+      "year": 2023
+     },
+     "review": "team"
+    },
+    {
+     "id": "spray-wind-drift",
+     "title": {
+      "en": "Wind and spray drift: forecast wind is higher than at nozzle height",
+      "bn": "বাতাসে স্প্রে উড়ে যায়: পূর্বাভাসের বাতাস নজলের উচ্চতার চেয়ে বেশি"
+     },
+     "text": {
+      "en": "Ontario extension guidance rates 3.2–9.6 km/h as ideal for spraying, treats 9.6–16 km/h as high wind needing extra precautions, and says not to spray in still or gusty air. Scottish advice notes that most forecasts give wind at 10 m height and that wind at boom height is roughly half of that.",
+      "bn": "অন্টারিওর কৃষি নির্দেশনায় ঘণ্টায় ৩.২–৯.৬ কিমি বাতাস স্প্রের জন্য আদর্শ, ৯.৬–১৬ কিমি জোরালো বাতাস যাতে বাড়তি সতর্কতা লাগে, আর একদম স্থির বা দমকা বাতাসে স্প্রে না করতে বলা হয়েছে। স্কটল্যান্ডের নির্দেশনা বলছে, বেশিরভাগ পূর্বাভাস ১০ মিটার উচ্চতার বাতাস দেয়, আর স্প্রের নজলের উচ্চতায় বাতাস তার মোটামুটি অর্ধেক।"
+     },
+     "keywords": [
+      "wind",
+      "বাতাস",
+      "drift",
+      "উড়ে যাওয়া",
+      "spray",
+      "স্প্রে",
+      "km/h",
+      "কিমি"
+     ],
+     "topics": [
+      "spray",
+      "pest"
+     ],
+     "source": {
+      "org": "Ontario OMAFA · FAS Scotland",
+      "title": "Pesticide drift from ground applications",
+      "url": "https://www.ontario.ca/page/pesticide-drift-ground-applications",
+      "year": 2026
+     },
+     "review": "team"
+    }
+   ],
+   "window": {
+    "start": "2026-12-26",
+    "end": "2027-01-08",
+    "days": [
+     {
+      "date": "2026-12-26",
+      "precipMm": 0,
+      "tmaxC": 24,
+      "tminC": 13,
+      "windKmh": 9,
+      "sunshineH": 7
+     },
+     {
+      "date": "2026-12-27",
+      "precipMm": 42,
+      "tmaxC": 21,
+      "tminC": 10,
+      "windKmh": 9,
+      "sunshineH": 1
+     },
+     {
+      "date": "2026-12-28",
+      "precipMm": 15,
+      "tmaxC": 20,
+      "tminC": 9,
+      "windKmh": 9,
+      "sunshineH": 1.5
+     },
+     {
+      "date": "2026-12-29",
+      "precipMm": 0,
+      "tmaxC": 22,
+      "tminC": 11,
+      "windKmh": 9,
+      "sunshineH": 4
+     },
+     {
+      "date": "2026-12-30",
+      "precipMm": 0,
+      "tmaxC": 24,
+      "tminC": 13,
+      "windKmh": 9,
+      "sunshineH": 8
+     },
+     {
+      "date": "2026-12-31",
+      "precipMm": 0,
+      "tmaxC": 24,
+      "tminC": 13,
+      "windKmh": 9,
+      "sunshineH": 8
+     },
+     {
+      "date": "2027-01-01",
+      "precipMm": 0,
+      "tmaxC": 25,
+      "tminC": 14,
+      "windKmh": 9,
+      "sunshineH": 8
+     },
+     {
+      "date": "2027-01-02",
+      "precipMm": 0,
+      "tmaxC": 25,
+      "tminC": 14,
+      "windKmh": 9,
+      "sunshineH": 8
+     },
+     {
+      "date": "2027-01-03",
+      "precipMm": 0,
+      "tmaxC": 24,
+      "tminC": 13,
+      "windKmh": 9,
+      "sunshineH": 8
+     },
+     {
+      "date": "2027-01-04",
+      "precipMm": 0,
+      "tmaxC": 24,
+      "tminC": 13,
+      "windKmh": 9,
+      "sunshineH": 8
+     },
+     {
+      "date": "2027-01-05",
+      "precipMm": 0,
+      "tmaxC": 25,
+      "tminC": 14,
+      "windKmh": 9,
+      "sunshineH": 8
+     },
+     {
+      "date": "2027-01-06",
+      "precipMm": 0,
+      "tmaxC": 25,
+      "tminC": 14,
+      "windKmh": 9,
+      "sunshineH": 8
+     },
+     {
+      "date": "2027-01-07",
+      "precipMm": 0,
+      "tmaxC": 24,
+      "tminC": 13,
+      "windKmh": 9,
+      "sunshineH": 8
+     },
+     {
+      "date": "2027-01-08",
+      "precipMm": 0,
+      "tmaxC": 24,
+      "tminC": 13,
+      "windKmh": 9,
+      "sunshineH": 8
+     }
+    ],
+    "source": "demo-scenario",
+    "dataStatus": "live",
+    "rain3dMm": 57,
+    "rain2dMm": 42,
+    "maxDailyRain3dMm": 42,
+    "heavyRainDays": 1,
+    "longestDrySpell": 11,
+    "hotDays": 0,
+    "maxTmaxC": 25,
+    "minTminC": 9,
+    "coldDays": 1,
+    "longestLowSunRun": 2,
+    "maxWind2dKmh": 9,
+    "totalRainMm": 57,
+    "baselineRainMm": 3.2,
+    "rainfallAnomalyPct": null,
+    "baselineSource": "NASA POWER 2001–2020 climatology (tanore)"
+   },
+   "outcomes": {
+    "resilience": {
+     "en": "Pest control that actually stays on the crop.",
+     "bn": "ওষুধ ফসলেই থাকে, তাই পোকা দমন কাজ করে।"
+    },
+    "sustainability": {
+     "en": "Less pesticide reaching water and neighbours.",
+     "bn": "পানি ও প্রতিবেশীর কাছে কম কীটনাশক যায়।"
+    }
+   },
+   "caveats": [
+    {
+     "en": "Assistive check, not a prescription. Confirm with your Upazila Agriculture Officer and the product label.",
+     "bn": "এটি সহায়ক যাচাই, প্রেসক্রিপশন নয়। উপজেলা কৃষি কর্মকর্তা ও পণ্যের লেবেলের সাথে মিলিয়ে নিন।"
+    }
+   ],
+   "engineVersion": "firewall-1.0.0",
+   "saferDay": {
+    "date": "2026-12-29",
+    "kind": "do"
+   }
+  }
+ }
+}

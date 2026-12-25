@@ -1,0 +1,8 @@
+{
+  "name": "soilsync-screenshots",
+  "private": true,
+  "type": "module",
+  "description": "Captures demo screenshots of the SoilSync web app",
+  "scripts": { "capture": "bash run.sh" },
+  "dependencies": { "puppeteer": "^25.18.1" }
+}
