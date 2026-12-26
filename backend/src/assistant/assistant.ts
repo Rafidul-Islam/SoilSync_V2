@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto';
 import type { ActionId, DailyForecast, FieldContext, FirewallResult, KnowledgeChunk, Lang, Localized } from '../types.js';
-import { defaultRag, type HybridRag, type RagHit } from '../knowledge/semantic.js';
+import { BRRI_MIN_MATCHED_TERMS, brriRag, type HybridRag, type RagHit } from '../knowledge/semantic.js';
+import { inRiceScope, tokenize } from '../knowledge/retrieval.js';
 import { detectAction } from '../firewall/actions.js';
 import { evaluateAction } from '../firewall/engine.js';
 import { getWeatherWindow } from '../weather/window.js';
@@ -27,7 +28,7 @@ export interface AskResult {
   answer: string;
   /**
    * ai-grounded: written by the model from checked sources and field facts.
-   * ai-general: the model's general farm knowledge (no checked source matched) — shown with a warning.
+   * ai-general: no longer produced (the assistant answers only from the BRRI index); kept so older clients still type-check.
    * grounded-template: written by SoilSync's templates from checked sources (no model, or the model's answer failed a check).
    * no-evidence: nothing reliable to say.
    */
@@ -52,13 +53,18 @@ function composeFromFirewall(fw: FirewallResult, lang: Lang): string {
 }
 
 function composeFromChunks(hits: RagHit[], lang: Lang): string {
-  const intro = lang === 'bn' ? 'যাচাই করা উৎস থেকে যা পাওয়া গেছে:' : 'Here is what the vetted sources say:';
+  const intro = lang === 'bn' ? 'ব্রি-র বই থেকে যা পাওয়া গেছে:' : 'Here is what the BRRI manual says (quoted in Bangla):';
   return [intro, bullet(hits.slice(0, 2).map((h) => `${h.chunk.title[lang]} — ${h.chunk.text[lang]}`))].join('\n\n');
 }
 
 const NO_EVIDENCE: Record<Lang, string> = {
-  bn: 'এই প্রশ্নে SoilSync-এর যাচাই করা জ্ঞানভান্ডারে নির্ভরযোগ্য তথ্য নেই, তাই অনুমান করে উত্তর দিচ্ছি না। আপনার উপজেলা কৃষি কর্মকর্তার সাথে কথা বলুন, অথবা প্রশ্নটি সেচ, সার, স্প্রে, বোরো, আমন, গম বা খড় নিয়ে করুন।',
-  en: 'SoilSync’s vetted knowledge pack has no reliable guidance on this, so I will not guess. Please ask your Upazila Agriculture Officer, or ask about irrigation, urea, spraying, Boro, Aman, wheat or straw.',
+  bn: 'ব্রি-র "আধুনিক ধানের চাষ" (২০২৫) বইয়ে এই প্রশ্নের স্পষ্ট উত্তর পাইনি, তাই অনুমান করে বলছি না। আপনার উপজেলা কৃষি কর্মকর্তার সাথে কথা বলুন, অথবা ধানের জাত, বীজতলা, সার, সেচ, আগাছা, পোকা বা রোগ নিয়ে প্রশ্ন করুন।',
+  en: 'I could not find a clear answer to this in BRRI’s “Adhunik Dhaner Chash” (2025), so I will not guess. Please ask your Upazila Agriculture Officer, or ask about rice varieties, seedbeds, fertiliser, irrigation, weeds, pests or diseases.',
+};
+
+const OUT_OF_SCOPE: Record<Lang, string> = {
+  bn: 'আমার উত্তরের একমাত্র উৎস ব্রি-র "আধুনিক ধানের চাষ" (২০২৫) বই, যা শুধু ধান নিয়ে। অন্য ফসলের বিষয়ে আপনার উপজেলা কৃষি কর্মকর্তার সাথে কথা বলুন।',
+  en: 'My only source is BRRI’s “Adhunik Dhaner Chash” (2025), which covers rice only. For other crops, please ask your Upazila Agriculture Officer.',
 };
 
 /** Follow-up questions when the model is off: picked from what the question touched. */
@@ -89,13 +95,13 @@ function systemPrompt(lang: Lang): string {
   const language = lang === 'bn' ? 'simple spoken Bangla (চলিত ভাষা), Bangla digits are fine' : 'simple, plain English';
   return [
     `You are SmartFarm, a climate-smart farming adviser for smallholder farmers in Bangladesh. Reply in ${language}.`,
-    'You receive FIELD FACTS (computed by SoilSync rule engines from the live forecast and the farmer\'s crop) and SOURCES (checked research, numbered S1, S2, ...).',
+    'You receive FIELD FACTS (computed by SoilSync rule engines from the live forecast and the farmer\'s crop) and SOURCES (numbered S1, S2, ...). SOURCES are Bangla excerpts from BRRI\'s rice manual "Adhunik Dhaner Chash" (2025), except evidence attached to an Action check result. If you reply in English, translate faithfully; do not add anything.',
     'Rules:',
     '1. Base the answer on FIELD FACTS and SOURCES. Put the source tag, e.g. [S1], after each sentence that uses a source.',
     '2. Every number you write (kg, mm, days, dates, °C, %) must appear in FIELD FACTS or SOURCES. Never invent a dose, price, chemical name or product.',
     '3. If FIELD FACTS contain an "Action check result", your answer must agree with it. Never tell the farmer to do what it says to stop or wait for.',
     '4. Lead with what to do, then why, in at most 120 words. Short sentences. No headings, no tables.',
-    '5. If SOURCES do not cover the question but it is about farming, give brief general advice without numbers and set "general": true. Tell the farmer to confirm with the Upazila Agriculture Officer.',
+    '5. Answer only what SOURCES or FIELD FACTS state. If they do not answer the question, do not use general knowledge: set "general": true and leave "answer" short.',
     '6. If the question is not about farming, weather or the farm, set "offTopic": true.',
     '7. For pesticide or disease questions, never name a chemical or a dose; say to follow the label and ask the agriculture officer.',
     'Reply with JSON only: {"answer": string, "sources": number[] (the S numbers you used), "followUps": [2 or 3 short questions the farmer may ask next, in the same language], "general": boolean, "offTopic": boolean}',
@@ -131,13 +137,19 @@ export async function ask(
   input: AskInput,
   deps: { rag?: HybridRag; llm?: LlmClient | null; fetchImpl?: typeof fetch } = {},
 ): Promise<AskResult> {
-  const rag = deps.rag ?? defaultRag;
+  const rag = deps.rag ?? brriRag;
   const llm = deps.llm === undefined ? llmFromEnv() : deps.llm;
   const { lang, question } = input;
   const today = input.today ?? localToday();
 
-  const detectedAction = detectAction(question);
-  const retrieval = await rag.search(question, { topK: 4, crops: input.crop ? [input.crop.cropId] : [] });
+  // A short follow-up ("and tomorrow?") is read together with the last question.
+  const topic = withFollowUpContext(question, input.history);
+  const detectedAction = detectAction(topic);
+  // Knowledge comes only from the BRRI rice manual, and only for rice questions.
+  const inScope = inRiceScope(topic, input.crop?.cropId);
+  const retrieval = inScope
+    ? await rag.search(topic, { topK: 4, crops: input.crop ? [input.crop.cropId] : [], minMatchedTerms: BRRI_MIN_MATCHED_TERMS })
+    : { hits: [] as RagHit[], method: 'lexical' as const };
   const hits = retrieval.hits;
 
   let firewall: FirewallResult | null = null;
@@ -160,6 +172,11 @@ export async function ask(
     retrieval: { method: retrieval.method, hits: hits.map((h) => ({ id: h.chunk.id, score: h.score, similarity: h.similarity })) },
   };
 
+  // 0. Nothing to stand on: refuse without asking the model.
+  if (!firewall && hits.length === 0) {
+    return { ...base, answer: (inScope ? NO_EVIDENCE : OUT_OF_SCOPE)[lang], mode: 'no-evidence', citations: [], followUps: TEMPLATE_FOLLOWUPS[lang].default };
+  }
+
   // 1. Model answer, when a model is configured.
   if (llm) {
     const history = (input.history ?? []).slice(-6).map((m) => ({ role: m.role, content: m.content.slice(0, 800) }));
@@ -175,18 +192,20 @@ export async function ask(
       maxTokens: 700,
     }));
     const checked = checkReply(reply, { grounding: `${factText}\n${sourceText}\n${question}`, sources, firewall });
-    if (checked === 'off-topic') {
+    if (checked === 'off-topic' || (checked && checked.general && !firewall)) {
+      // Off-topic, or the model found no answer in the sources: refuse rather than guess.
+      // (With a verdict, "general" falls through to the rule-engine template below.)
       const result: AskResult = { ...base, answer: NO_EVIDENCE[lang], mode: 'no-evidence', citations: [], followUps: TEMPLATE_FOLLOWUPS[lang].default };
       cacheSet(key, result);
       return result;
     }
-    if (checked) {
+    if (checked && !checked.general) {
       const result: AskResult = {
         ...base,
-        mode: checked.general ? 'ai-general' : 'ai-grounded',
+        mode: 'ai-grounded',
         // Keep the numbered list whole so the [S1] tags in the answer point at the right source.
-        answer: checked.general ? checked.answer.replace(/\s*\[S\d+\]/g, '') : checked.answer,
-        citations: checked.general ? [] : sources,
+        answer: checked.answer,
+        citations: sources,
         followUps: checked.followUps.length ? checked.followUps : templateFollowUps(hits, lang),
       };
       cacheSet(key, result);
@@ -196,9 +215,6 @@ export async function ask(
   }
 
   // 2. Template answer from the rule engine and checked sources.
-  if (!firewall && hits.length === 0) {
-    return { ...base, answer: NO_EVIDENCE[lang], mode: 'no-evidence', citations: [], followUps: TEMPLATE_FOLLOWUPS[lang].default };
-  }
   return {
     ...base,
     answer: firewall ? composeFromFirewall(firewall, lang) : composeFromChunks(hits, lang),
@@ -206,6 +222,16 @@ export async function ask(
     citations: sources.slice(0, 5),
     followUps: templateFollowUps(hits, lang),
   };
+}
+
+/** Questions with at most this many words, after stop words, count as follow-ups. */
+const FOLLOW_UP_MAX_WORDS = 2;
+
+/** The question, prefixed by the previous user turn when the question is a short follow-up. */
+export function withFollowUpContext(question: string, history: ChatMessage[] = []): string {
+  if (tokenize(question).length > FOLLOW_UP_MAX_WORDS) return question;
+  const last = [...history].reverse().find((m) => m.role === 'user');
+  return last ? `${last.content.slice(0, 300)} ${question}` : question;
 }
 
 const GO_WORDS = /\b(apply (it )?(now|today)|go ahead|safe to (apply|spray))\b|এখনই দিন|আজই দিন|দিতে পারেন/i;

@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import type { KnowledgeChunk } from '../api/types';
+import type { ChunkLocator, KnowledgeChunk } from '../api/types';
 import type { Lang, Localized } from '../types';
 import { Icon, type IconName } from './icons';
 import type { Load } from './field';
@@ -35,6 +35,17 @@ export function Pill({ tone = 'green', children }: { tone?: Tone; children: Reac
 }
 
 /** Shows sources the way every page does: collapsed, with the link. */
+const toBnDigits = (s: string) => s.replace(/[0-9]/g, (d) => '০১২৩৪৫৬৭৮৯'[Number(d)]);
+
+/** "Quoted from page 58" for a chunk taken word for word from a printed source. */
+function sourcePage(loc: ChunkLocator, lang: Lang): string {
+  const page = loc.printedPage ?? String(loc.pdfPage);
+  const table = loc.tableId ? (lang === 'bn' ? ', সারণী' : ', table') : '';
+  return lang === 'bn'
+    ? `বই থেকে হুবহু অংশ, পৃষ্ঠা ${toBnDigits(page)}${table}`
+    : `Quoted in Bangla from the book, page ${page}${table}`;
+}
+
 export function Sources({ items, lang, numbered }: { items: KnowledgeChunk[]; lang: Lang; numbered?: boolean }) {
   if (items.length === 0) return null;
   const bn = lang === 'bn';
@@ -46,7 +57,8 @@ export function Sources({ items, lang, numbered }: { items: KnowledgeChunk[]; la
         {unique.map((c, i) => (
           <li key={c.id}>
             <strong>{numbered && <span className="sf-cite">{i + 1}</span>}{c.title[lang]}</strong>
-            <p>{c.text[lang]}</p>
+            {c.locator && <small className="sf-source-page">{sourcePage(c.locator, lang)}</small>}
+            <p lang={c.text.en === c.text.bn && /[\u0980-\u09ff]/.test(c.text.bn) ? 'bn' : undefined}>{c.text[lang]}</p>
             <a href={c.source.url} target="_blank" rel="noreferrer">{c.source.org}: {c.source.title}{c.source.year ? ` (${c.source.year})` : ''}</a>
           </li>
         ))}

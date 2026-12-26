@@ -166,6 +166,22 @@ describe('AI features', () => {
     expect(await screen.findByText(/General advice, not from a checked source/)).toBeInTheDocument();
   });
 
+  it('shows the BRRI page for a quoted source and marks the excerpt as Bangla', async () => {
+    const quote = 'ফুল ফোটার সময় বেশি গরমে ধান চিটা হয়।';
+    const brri = {
+      id: 'brri25-p106-c2', title: { en: 'BRRI, Adhunik Dhaner Chash (2025), p. 104', bn: 'ব্রি, আধুনিক ধানের চাষ (২০২৫), পৃষ্ঠা ১০৪' },
+      text: { en: quote, bn: quote }, topics: ['rice'], review: 'team',
+      source: { org: 'BRRI', title: 'আধুনিক ধানের চাষ', url: 'https://brri.gov.bd/', year: 2025 },
+      locator: { pdfPage: 106, printedPage: '104' },
+    };
+    stubApi({ '/assistant/ask': { ...fx.ask, mode: 'grounded-template', answer: 'From the manual.', citations: [brri] } });
+    go('#/assistant');
+    const { container } = render(<SmartFarmApp />);
+    fireEvent.click(screen.getByRole('button', { name: 'Should I apply urea tomorrow?' }));
+    expect(await screen.findByText('Quoted in Bangla from the book, page 104')).toBeInTheDocument();
+    expect(container.querySelector('.sf-sources p[lang="bn"]')?.textContent).toBe(quote);
+  });
+
   it('renders [S1] tags as numbered markers', async () => {
     stubApi({ '/assistant/ask': { ...fx.ask, mode: 'ai-grounded', answer: 'Wait for the rain to pass [S1].' } });
     go('#/assistant');

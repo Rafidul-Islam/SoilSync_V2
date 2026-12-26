@@ -1,3 +1,4 @@
+import './env.js'; // FIRST: must run before app imports construct env-based singletons
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createApp } from './app.js';

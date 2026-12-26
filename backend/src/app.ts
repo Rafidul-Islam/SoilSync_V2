@@ -8,6 +8,7 @@ import { evaluateWithSaferDay } from './firewall/saferDay.js';
 import { getWeatherWindow } from './weather/window.js';
 import { defaultRetriever } from './knowledge/retrieval.js';
 import { KNOWLEDGE_PACK, KNOWLEDGE_PACK_VERSION } from './knowledge/pack.js';
+import { BRRI_CHUNKS, BRRI_INDEX_VERSION } from './knowledge/brriIndex.js';
 import { ask } from './assistant/assistant.js';
 import { llmFromEnv } from './assistant/llm.js';
 import { buildAdvisories, type FieldCrop } from './advisory/engine.js';
@@ -146,6 +147,8 @@ export function createApp(opts: AppOptions = {}) {
       engine: ENGINE_VERSION,
       knowledgePack: KNOWLEDGE_PACK_VERSION,
       chunks: KNOWLEDGE_PACK.length,
+      // The assistant answers only from this index.
+      assistantIndex: { version: BRRI_INDEX_VERSION, chunks: BRRI_CHUNKS.length },
       llm: llmFromEnv() ? `${llmFromEnv()!.provider}:${llmFromEnv()!.model}` : 'off',
       retrieval: defaultRag.semanticEnabled ? 'hybrid' : 'lexical',
     });

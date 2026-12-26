@@ -11,6 +11,16 @@ export interface KnowledgeChunk {
   topics: string[];
   source: { org: string; title: string; url: string; year?: number };
   review: 'team' | 'agronomist';
+  /** Where in a printed source the text comes from (BRRI index chunks). */
+  locator?: ChunkLocator;
+}
+
+export interface ChunkLocator {
+  pdfPage: number;
+  /** Page number printed on the page, when the extractor found one. */
+  printedPage: string | null;
+  /** Set when the chunk comes from a verified table. */
+  tableId?: string;
 }
 
 export interface ActionDefinition {

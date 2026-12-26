@@ -1,6 +1,7 @@
 import type { KnowledgeChunk, RetrievedChunk } from '../types.js';
 import { KNOWLEDGE_PACK } from './pack.js';
-import { buildLexiconIndex, CROP_TOPICS, cropTopic } from './lexicon.js';
+import { BRRI_CHUNKS } from './brriIndex.js';
+import { buildLexiconIndex, CROP_TOPICS, cropTopic, RICE_TOPICS } from './lexicon.js';
 
 /**
  * Bilingual (Bangla + English) BM25 retrieval over the knowledge pack.
@@ -17,6 +18,13 @@ export interface SearchOptions {
   crops?: string[];
   /** Drop near-duplicate chunks so the top results cover different points. Default true. */
   diverse?: boolean;
+  /**
+   * Drop a chunk unless it matches at least this many distinct words of the
+   * question (a word counts if it or one of its synonyms is in the chunk).
+   * Capped at the number of question words, so a one-word question still
+   * works. Default 0 (off).
+   */
+  minMatchedTerms?: number;
 }
 
 export interface Retriever {
@@ -146,7 +154,8 @@ function docText(c: KnowledgeChunk): string {
   // Title and keywords are weighted by repetition.
   return [
     c.title.en, c.title.en, c.title.bn, c.title.bn,
-    c.text.en, c.text.bn,
+    // BRRI chunks carry the same Bangla text in both fields; count it once.
+    c.text.en, c.text.en === c.text.bn ? '' : c.text.bn,
     c.keywords.join(' '), c.keywords.join(' '),
     c.topics.join(' '),
   ].join(' ');
@@ -176,6 +185,8 @@ export class Bm25Retriever implements Retriever {
     const N = this.docs.length;
     const fieldCrops = new Set((opts.crops ?? []).map(cropTopic));
     const named = new Set(terms.filter((t) => CROP_TOPICS.includes(t)));
+    const minMatched = Math.min(opts.minMatchedTerms ?? 0, new Set(qTokens).size);
+    const wordGroups = minMatched > 0 ? [...new Set(qTokens)].map((t) => [t, ...expandQuery([t]).extra]) : [];
     const scored: (RetrievedChunk & { tf: Map<string, number> })[] = [];
     for (const d of this.docs) {
       if (opts.topics && !opts.topics.some((t) => d.chunk.topics.includes(t))) continue;
@@ -189,6 +200,7 @@ export class Bm25Retriever implements Retriever {
         score += w * idf * ((f * (this.k1 + 1)) / (f + this.k1 * (1 - this.b + (this.b * d.len) / this.avgLen)));
       }
       if (score <= 0) continue;
+      if (minMatched > 0 && wordGroups.filter((g) => g.some((x) => d.tf.has(x))).length < minMatched) continue;
       score *= cropFactor(d.chunk.topics, fieldCrops, named);
       scored.push({ chunk: d.chunk, score: Number(score.toFixed(3)), tf: d.tf });
     }
@@ -229,3 +241,20 @@ function overlap(a: Map<string, number>, b: Map<string, number>): number {
 }
 
 export const defaultRetriever: Retriever = new Bm25Retriever(KNOWLEDGE_PACK);
+
+/**
+ * The BRRI manual is about rice only. It may answer a question that names rice
+ * (ধান, বোরো, আমন, আউশ…), or one that names no crop when the asker's field is
+ * rice. A question about another crop, or a generic question from a field of
+ * another crop, is out of its scope.
+ */
+export function inRiceScope(question: string, fieldCropId?: string): boolean {
+  const { terms } = expandQuery(tokenize(question));
+  if (terms.some((t) => RICE_TOPICS.includes(t))) return true;
+  if (terms.some((t) => CROP_TOPICS.includes(t))) return false;
+  if (!fieldCropId) return true;
+  return RICE_TOPICS.includes(cropTopic(fieldCropId));
+}
+
+/** The retriever the assistant answers from: BRRI আধুনিক ধানের চাষ (2025) only. */
+export const brriRetriever: Retriever = new Bm25Retriever(BRRI_CHUNKS);

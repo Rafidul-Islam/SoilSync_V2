@@ -184,6 +184,10 @@ describe('providers', () => {
     expect(await a.complete({ system: 's', messages: [{ role: 'user', content: 'q' }] })).toBe('hi');
     expect(sent!.url).toBe('https://api.anthropic.com/v1/messages');
     expect(sent!.body.system).toBe('s');
+    // A base URL already ending in /v1 must not double it.
+    const a2 = llmFromEnv({ LLM_API_KEY: 'sk-ant-x', LLM_MODEL: 'claude-haiku-4-5', LLM_BASE_URL: 'https://api.anthropic.com/v1' }, fake)!;
+    await a2.complete({ system: 's', messages: [{ role: 'user', content: 'q' }] });
+    expect(sent!.url).toBe('https://api.anthropic.com/v1/messages');
   });
 
   it('parses JSON wrapped in a code fence', () => {

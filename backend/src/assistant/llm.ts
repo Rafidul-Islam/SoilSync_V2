@@ -66,7 +66,11 @@ class OpenAiCompatibleClient implements LlmClient {
 
 class AnthropicClient implements LlmClient {
   readonly provider = 'anthropic' as const;
-  constructor(private apiKey: string, readonly model: string, private baseUrl: string, private fetchImpl: typeof fetch) {}
+  constructor(private apiKey: string, readonly model: string, private baseUrl: string, private fetchImpl: typeof fetch) {
+    // Tolerate a base URL already ending in /v1 (e.g. the OpenAI-compat shape);
+    // otherwise completions would POST to /v1/v1/messages.
+    this.baseUrl = baseUrl.replace(/\/+$/, '').replace(/\/v1$/, '');
+  }
 
   async complete({ system, messages, maxTokens = 700, temperature = 0.2 }: CompleteInput): Promise<string | null> {
     try {

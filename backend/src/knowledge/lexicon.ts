@@ -50,6 +50,38 @@ export const LEXICON: string[][] = [
   ['soil', 'মাটি', 'mati'],
   ['salinity', 'লবণ', 'lobon', 'salt'],
   ['flood', 'বন্যা', 'bonna', 'jolabaddhota'],
+  // rice manual (BRRI আধুনিক ধানের চাষ) vocabulary
+  ['aus', 'আউশ', 'aush', 'ous'],
+  ['seedling', 'চারা', 'chara', 'charar'],
+  ['age', 'বয়স', 'boyos', 'boyosh', 'boyes'],
+  ['transplant', 'রোপা', 'ropa', 'transplanting'],
+  ['weed', 'আগাছা', 'agacha', 'aghasha', 'নিড়ানি', 'nirani', 'weeding'],
+  ['hybrid', 'হাইব্রিড', 'haibrid'],
+  ['zinc', 'জিঙ্ক', 'দস্তা', 'dosta'],
+  ['yield', 'ফলন', 'folon', 'falan'],
+  ['duration', 'জীবনকাল', 'jibonkal', 'lifespan'],
+  ['spacing', 'দূরত্ব', 'durotto', 'durutto'],
+  ['tiller', 'কুশি', 'kushi'],
+  ['blast', 'ব্লাস্ট', 'blust'],
+  ['stemborer', 'মাজরা', 'majra'],
+  ['planthopper', 'গাছফড়িং', 'gachforing', 'bph'],
+  ['rat', 'ইঁদুর', 'idur', 'indur', 'rodent'],
+  ['threshing', 'মাড়াই', 'marai'],
+  ['sterility', 'চিটা', 'chita'],
+  ['organic', 'জৈব', 'joibo', 'compost', 'কম্পোস্ট', 'gobor', 'গোবর'],
+  // Bangla months (farmers often give dates this way)
+  ['baishakh', 'বৈশাখ', 'boishakh'],
+  ['jyoishtho', 'জ্যৈষ্ঠ', 'joishtho', 'jaistha'],
+  ['ashar', 'আষাঢ়', 'asar', 'asharh'],
+  ['srabon', 'শ্রাবণ', 'shrabon', 'sraban'],
+  ['bhadro', 'ভাদ্র', 'vadro', 'bhadra'],
+  ['ashwin', 'আশ্বিন', 'ashshin', 'ashin'],
+  ['kartik', 'কার্তিক', 'kartick'],
+  ['agrahayan', 'অগ্রহায়ণ', 'ogrohayon', 'aghrayan'],
+  ['poush', 'পৌষ', 'pous', 'paush'],
+  ['magh', 'মাঘ'],
+  ['falgun', 'ফাল্গুন', 'phalgun'],
+  ['chaitra', 'চৈত্র', 'choitro', 'choitra'],
 ];
 
 /** Lower-case word → every other word of its groups. Built once. */
@@ -72,5 +104,8 @@ export function buildLexiconIndex(tokenize: (s: string) => string[]): Map<string
 export function cropTopic(cropId: string): string {
   return cropId.split('-')[0];
 }
+
+/** Crop topics the BRRI rice manual covers. */
+export const RICE_TOPICS = ['rice', 'boro', 'aman', 'aus'];
 
 export const CROP_TOPICS = ['wheat', 'boro', 'aman', 'mustard', 'lentil', 'chickpea', 'maize', 'potato', 'tomato', 'mungbean'];

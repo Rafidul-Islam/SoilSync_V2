@@ -11,7 +11,8 @@
     "test": "vitest run",
     "demo:build": "tsx scripts/make-demo.ts",
     "fixtures": "tsx scripts/make-fixtures.ts",
-    "eval:rag": "tsx scripts/eval-rag.ts"
+    "eval:rag": "tsx scripts/eval-rag.ts",
+    "brri:index": "tsx scripts/build-brri-index.ts"
   },
   "dependencies": {
     "express": "^4.21.2"

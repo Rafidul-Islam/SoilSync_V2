@@ -6,6 +6,11 @@ coverage/
 *.log
 .env*
 !.env.example
+backend/corpus
 
 # Claude Code personal settings
 .claude/settings.local.json
+
+# RAG corpus PDFs: private local index (see backend/corpus/README.md)
+backend/corpus/*
+!backend/corpus/README.md

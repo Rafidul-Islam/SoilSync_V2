@@ -3,8 +3,9 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import type { KnowledgeChunk, RetrievedChunk } from '../types.js';
-import { defaultRetriever, type Retriever, type SearchOptions } from './retrieval.js';
+import { brriRetriever, defaultRetriever, type Retriever, type SearchOptions } from './retrieval.js';
 import { KNOWLEDGE_PACK, KNOWLEDGE_PACK_VERSION } from './pack.js';
+import { BRRI_CHUNKS, BRRI_INDEX_VERSION } from './brriIndex.js';
 
 /**
  * Hybrid retrieval: the lexical BM25 retriever plus, when an embedding model is
@@ -59,6 +60,8 @@ export interface RagResult {
 const LEXICAL_MIN = 2.5;
 const SEMANTIC_MIN = 0.6;
 const RRF_K = 60;
+/** Texts per embeddings request; providers cap the batch size. */
+const EMBED_BATCH = 64;
 
 const chunkText = (c: KnowledgeChunk) => `${c.title.en}. ${c.text.en} ${c.title.bn}`;
 
@@ -76,17 +79,19 @@ export class HybridRag {
     private readonly embedder: Embedder | null = embedderFromEnv(),
     private readonly chunks: KnowledgeChunk[] = KNOWLEDGE_PACK,
     private readonly cacheDir: string | null = join(tmpdir(), 'soilsync-embeddings'),
+    /** Index version; part of the embedding cache key. */
+    private readonly version: string = KNOWLEDGE_PACK_VERSION,
   ) {}
 
   get semanticEnabled(): boolean {
     return this.embedder !== null;
   }
 
-  /** Embeds the knowledge pack once; cached on disk per pack version and model. */
+  /** Embeds the chunks once; cached on disk per index version and model. */
   private chunkVectors(): Promise<number[][] | null> {
     if (!this.embedder) return Promise.resolve(null);
     this.vectors ??= (async () => {
-      const key = createHash('sha1').update(`${KNOWLEDGE_PACK_VERSION}|${this.embedder!.model}|${this.chunks.map((c) => c.id).join(',')}`).digest('hex').slice(0, 16);
+      const key = createHash('sha1').update(`${this.version}|${this.embedder!.model}|${this.chunks.map((c) => c.id).join(',')}`).digest('hex').slice(0, 16);
       const file = this.cacheDir ? join(this.cacheDir, `${key}.json`) : null;
       if (file) {
         try {
@@ -94,8 +99,12 @@ export class HybridRag {
           if (cached.length === this.chunks.length) return cached;
         } catch { /* not cached yet */ }
       }
-      const vecs = await this.embedder!.embed(this.chunks.map(chunkText));
-      if (!vecs) { this.vectors = null; return null; }
+      const vecs: number[][] = [];
+      for (let i = 0; i < this.chunks.length; i += EMBED_BATCH) {
+        const part = await this.embedder!.embed(this.chunks.slice(i, i + EMBED_BATCH).map(chunkText));
+        if (!part) { this.vectors = null; return null; }
+        vecs.push(...part);
+      }
       if (file) {
         try { mkdirSync(this.cacheDir!, { recursive: true }); writeFileSync(file, JSON.stringify(vecs)); } catch { /* cache is optional */ }
       }
@@ -133,3 +142,7 @@ export class HybridRag {
 }
 
 export const defaultRag = new HybridRag();
+
+/** Assistant retrieval: BRRI আধুনিক ধানের চাষ (2025) only, with a matched-words floor. */
+export const BRRI_MIN_MATCHED_TERMS = 2;
+export const brriRag = new HybridRag(brriRetriever, embedderFromEnv(), BRRI_CHUNKS, join(tmpdir(), 'soilsync-embeddings'), BRRI_INDEX_VERSION);

@@ -83,6 +83,8 @@ Optional AI: copy `.env.example` to `.env` and set `LLM_BASE_URL`, `LLM_MODEL`, 
 
 **Daily brief.** `/api/recommendations` ranks items from every engine (warnings, action checks, irrigation, fertiliser, sowing windows) into Today / This week / Plan; a model, when on, writes a short brief from the ranked items only.
 
+**Corpus extraction.** `backend/scripts/extract_corpus.py` (run with `.venv/bin/python`) extracts legacy Bijoy-encoded Bangla PDFs page by page using `pdfminer.six` and `bijoy-unicode`, converting only Bijoy-font spans while leaving English text, units, and chemical names unchanged, and filtering out off-page Illustrator pasteboard text. Extracted pages (`backend/corpus/text/`) and verified-format CSV tables (`backend/corpus/tables/*.csv` + `.md`, marked `status: unverified` until human sign-off) are kept gitignored under `backend/corpus/`; see [`report.md`](report.md) for the BRRI 2025 audit.
+
 ---
 
 ## Deploy online
@@ -117,6 +119,8 @@ frontend/                     React 19 + Vite web app (Bangla-first)
     data/                     deterministic Barind sample dataset
     test/                     Vitest + Testing Library
 backend/                      Express + TypeScript API
+  corpus/                     gitignored local RAG source PDFs, extracted pages & tables
+  scripts/extract_corpus.py   font-aware Bijoy-to-Unicode PDF extractor (.venv)
   src/
     app.ts                    routes, validation, rate limit, static hosting
     knowledge/pack.ts         RAG knowledge pack (cited, bilingual)
@@ -198,6 +202,7 @@ claude
 | [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md) | Putting SoilSync online (Render, Docker), environment variables |
 | [`docs/NEXT_AGENT_PROMPT.md`](docs/NEXT_AGENT_PROMPT.md) | Copy-paste implementation brief for Stage 1 (Plot Twin) |
 | [`docs/decisions/`](docs/decisions/) | ADRs for the pivot, evidence-first AI and browser-first demo architecture |
+| [`report.md`](report.md) | BRRI 2025 PDF extraction audit (empty pages, broken chars, table list, 5 check pages) |
 
 ---
 

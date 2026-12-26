@@ -7,3 +7,5 @@ tools
 *.log
 .env*
 .claude/settings.local.json
+# Private RAG corpus (copyrighted PDF + extracted text); the app ships only the generated index
+backend/corpus
